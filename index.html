@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KineNote · 训练与恢复手记</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="journal.css" data-v="2" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg width="37" height="37" viewBox="0 0 40 40">
+          <rect width="40" height="40" rx="13" fill="#3859ed" />
+          <path
+            d="M6 26L14 12l6 11 6-11 8 14M15 29l5-9 5 9"
+            stroke="white"
+            stroke-width="3.5"
+            fill="none"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          /></svg
+        >KineNote
+      </div>
+      <span class="slogan">训练与恢复手记</span>
+      <nav>
+        <button id="profile" title="个人档案"><i>notebook-pen</i>档案</button
+        ><button id="trends" title="训练负荷与恢复"><i>activity</i>趋势</button
+        ><button id="history"><i>history</i>记录</button
+        ><button id="export"><i>download</i>导出</button
+        ><button id="settings" title="模型设置">
+          <i>settings-2</i><span>模型设置</span>
+        </button>
+      </nav>
+    </header>
+    <main>
+      <section id="map">
+        <div id="viewport">
+          <div id="loading">正在载入本地解剖模型…</div>
+          <div id="tip" hidden></div>
+        </div>
+        <div class="toolbar">
+          <button id="zone">
+            <i>scan</i><span>全身</span><i>chevron-down</i>
+          </button>
+          <div id="layers">
+            <button id="heat">热力图</button
+            ><button data-layer="肌肉" class="on">肌肉</button
+            ><button data-layer="透视">透视</button
+            ><button data-layer="骨骼">骨骼</button>
+          </div>
+        </div>
+        <div id="depth" hidden></div>
+        <div id="legend" hidden>
+          <div class="row">
+            <select id="kind">
+              <option value="all">对话提及</option>
+              <option value="pain">标记不适</option></select
+            ><select id="period">
+              <option value="7">近 7 天</option>
+              <option value="30" selected>近 30 天</option>
+              <option value="90">近 90 天</option>
+              <option value="0">全部</option></select
+            ><button id="leave">退出</button>
+          </div>
+          <div class="heatkey">
+            按记录条数 · 不是伤病程度 <span>1</span><span>2–4</span
+            ><span>5+</span>
+          </div>
+          <div id="rank"></div>
+        </div>
+        <div id="menu" hidden></div>
+        <div class="tools">
+          <button id="find" title="搜索部位"><i>search</i></button
+          ><button id="flip" title="正背翻转"><i>rotate-3d</i></button
+          ><button id="in" title="放大"><i>plus</i></button
+          ><small id="scale">100%</small
+          ><button id="out" title="缩小"><i>minus</i></button
+          ><button id="reset" title="回到全身"><i>focus</i></button>
+        </div>
+        <div class="mapfoot">
+          <button id="credit">Z-Anatomy · 模型来源</button
+          ><span><i>orbit</i>拖动旋转 · 滚轮缩放 · 点选多处</span>
+        </div>
+        <div id="callouts"></div>
+      </section>
+      <section id="chat">
+        <div class="bar">
+          <strong><span class="status"></span>训练助手</strong
+          ><span id="provider">本地模式</span
+          ><button id="new" title="新建记录">
+            <i>message-circle-plus</i>新记录
+          </button>
+        </div>
+        <div id="feed"></div>
+        <div id="bottom">
+          <div id="links"></div>
+          <div id="chips"></div>
+          <div class="compose">
+            <textarea
+              id="input"
+              maxlength="5000"
+              rows="2"
+              placeholder="说说今天的训练，或描述不适的位置…"
+            ></textarea>
+            <div class="row">
+              <button id="log"><i>notebook-pen</i>登记训练</button
+              ><button id="plan"><i>calendar-days</i>生成计划</button
+              ><button id="send" title="发送（Enter）"><i>arrow-up</i></button>
+            </div>
+          </div>
+          <footer>
+            仅辅助记录与定位，不替代医疗诊断 ·
+            <span id="privacy">对话保存在当前浏览器</span>
+          </footer>
+        </div>
+      </section>
+    </main>
+    <dialog>
+      <div class="bar">
+        <strong id="title"></strong
+        ><button id="close" aria-label="关闭"><i>x</i></button>
+      </div>
+      <div id="body"></div>
+    </dialog>
+    <div id="toast" hidden></div>
+    <script src="vendor/markdown-it.min.js"></script>
+    <script src="coach.js"></script>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
